@@ -110,8 +110,21 @@ export const agent = async (req: Request, res: Response) => {
       console.error("Chat service error:", error.response?.data);
     }
 
+    const genericMessage =
+      "Agent request failed. Check the agent service logs and model API configuration.";
+    const knownMessage =
+      error instanceof Error &&
+      (error.message === "GROQ_API_KEY is not configured" ||
+        error.message.startsWith("Coding model "))
+        ? error.message
+        : undefined;
+
     return res.status(500).json({
-      message: "Agent request failed",
+      message:
+        knownMessage ??
+        (process.env.NODE_ENV === "production" || !(error instanceof Error)
+          ? genericMessage
+          : error.message),
     });
   }
 };

@@ -31,12 +31,24 @@ app.use(cookieParser());
 // Authentication routes
 app.use("/api/auth", proxy(ENV.AUTH_SERVICE));
 
+
+
 // Chat routes: logged-in users only.
 // Guest messages will not use these routes.
 app.use(
   "/api/chat",
   protect,
   proxyWithHeader(ENV.CHAT_SERVICE)
+);
+
+app.use(
+  "/api/agent/vision",
+  protect,
+  proxyWithHeader(ENV.AGENT_SERVICE, {
+    parseReqBody: false,
+    proxyReqPathResolver: () => "/vision",
+    timeout: 120000,
+  })
 );
 
 // Agent routes: guests and logged-in users.

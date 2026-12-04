@@ -1,6 +1,7 @@
 import proxy from "express-http-proxy";
 export const proxyWithHeader = (serviceUrl) => {
     return proxy(serviceUrl, {
+        parseReqBody: false,
         proxyReqOptDecorator: (proxyReqOpts, srcReq) => {
             // Never trust a user-supplied identity header.
             delete proxyReqOpts.headers["x-user-id"];

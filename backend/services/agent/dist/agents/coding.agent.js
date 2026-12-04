@@ -2,6 +2,69 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.codingAgent = void 0;
 const llmModels_1 = require("../config/llmModels");
+const getText = (content) => {
+    if (typeof content === "string") {
+        return content;
+    }
+    if (Array.isArray(content)) {
+        return content
+            .map((block) => {
+            if (typeof block === "string") {
+                return block;
+            }
+            if (typeof block === "object" &&
+                block !== null &&
+                "text" in block &&
+                typeof block.text === "string") {
+                return block.text;
+            }
+            return "";
+        })
+            .join("");
+    }
+    return String(content ?? "");
+};
+const getProjectFiles = (response) => {
+    const taggedFiles = Array.from(response.matchAll(/<file\s+name=["']([^"']+)["']\s*>([\s\S]*?)<\/file>/gi), ([, name, content]) => ({
+        name: name.trim(),
+        content: content.replace(/^\r?\n|\r?\n$/g, ""),
+    }));
+    if (taggedFiles.length > 0) {
+        return taggedFiles;
+    }
+    const json = response
+        .trim()
+        .replace(/^```(?:json)?\s*/i, "")
+        .replace(/\s*```$/, "");
+    const start = json.indexOf("{");
+    const end = json.lastIndexOf("}");
+    if (start === -1 || end < start) {
+        throw new Error("Coding model returned invalid project JSON. Please retry.");
+    }
+    let project;
+    try {
+        project = JSON.parse(json.slice(start, end + 1));
+    }
+    catch {
+        throw new Error("Coding model returned invalid project JSON. Please retry.");
+    }
+    if (typeof project !== "object" ||
+        project === null ||
+        !("files" in project) ||
+        !Array.isArray(project.files)) {
+        throw new Error("Coding model did not return any project files. Please retry.");
+    }
+    const files = project.files.filter((file) => typeof file === "object" &&
+        file !== null &&
+        "name" in file &&
+        typeof file.name === "string" &&
+        "content" in file &&
+        typeof file.content === "string");
+    if (files.length === 0) {
+        throw new Error("Coding model did not return any project files. Please retry.");
+    }
+    return files;
+};
 const codingAgent = async (state) => {
     const intentLlm = await (0, llmModels_1.getModel)("intent");
     const llm = await (0, llmModels_1.getModel)("coding");
@@ -18,7 +81,18 @@ const codingAgent = async (state) => {
         User Request:
         ${state.prompt}
         `);
-    const intent = intentRes.content;
+    const intentText = getText(intentRes.content).trim().toUpperCase();
+    const supportedIntents = [
+        "CODE_GENERATION",
+        "CODE_REVIEW",
+        "CODE_EXPLANATION",
+        "DEBUGGING",
+        "OPTIMIZATION",
+        "CONVERSION",
+        "DOCUMENTATION",
+    ];
+    const intent = supportedIntents.find((candidate) => intentText.includes(candidate)) ??
+        "CODE_GENERATION";
     if (intent === "CODE_GENERATION") {
         const prompt = `
             You are DANGOL AI Coding Agent.
@@ -47,32 +121,22 @@ const codingAgent = async (state) => {
             Always use real Unsplash images.
             Never use placeholders.
         
-            Return ONLY valid JSON.
-
-            Schema: {
-            "files": [
-            {
-              "name": "index.html",
-              "content":"..."
-              },
-              {
-              "name": "style.css",
-              "content":"..."
-              },
-              {
-              "name": "script.js",
-              "content":"..."
-              },
-              ]
-            }
+            Return only these file blocks, with complete file contents and no markdown fences:
+            <file name="index.html">
+            ...
+            </file>
+            <file name="style.css">
+            ...
+            </file>
+            <file name="script.js">
+            ...
+            </file>
 
         Rules:
-         - Output must start with {
-         - Output must end with }
-         - No markdown
+         - Include all three files, even if a file has no styles or scripts.
+         - Do not put JSON or markdown fences around the file blocks.
          - No explanation
          - No extra text
-         - No \`\`\`
          - Never mention intent
 
         User Request:
@@ -80,25 +144,18 @@ const codingAgent = async (state) => {
 
             `;
         const res = await llm.invoke(prompt);
-        const content = typeof res.content === "string"
-            ? res.content
-            : res.content.map((block) => typeof block === "string"
-                ? block
-                : "text" in block && typeof block.text === "string"
-                    ? block.text
-                    : "").join("");
-        const data = JSON.parse(content);
+        const files = getProjectFiles(getText(res.content));
         return {
             ...state,
-            aiResponse: "Code Generated Sucessfully.",
+            aiResponse: "Code generated successfully.",
             artifacts: [
                 {
                     id: Date.now(),
                     type: "Project",
-                    files: data.files || [],
-                    title: state.prompt
-                }
-            ]
+                    files,
+                    title: state.prompt,
+                },
+            ],
         };
     }
     const res = await llm.invoke(`
@@ -118,11 +175,10 @@ const codingAgent = async (state) => {
        User Request:
        ${state.prompt}
     `);
-    const data = res.content;
     return {
         ...state,
-        aiResponse: data,
-        artifacts: []
+        aiResponse: getText(res.content),
+        artifacts: [],
     };
 };
 exports.codingAgent = codingAgent;

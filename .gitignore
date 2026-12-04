@@ -1,0 +1,18 @@
+# Ignore all environment files in every folder
+**/.env
+**/.env.*
+.env
+.env.*
+
+# Allow example files
+!**/.env.example
+
+# Dependencies
+**/node_modules/
+
+# Build files
+**/dist/
+**/.next/
+
+# Logs
+**/*.log
