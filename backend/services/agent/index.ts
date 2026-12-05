@@ -1,8 +1,9 @@
 import "dotenv/config";
 import express from "express";
-import { connectDB } from "./config/db.js";
-import router from "./routes/agent.route.js";
-
+import { connectDB } from "./config/db";
+import router from "./routes/agent.route";
+import { startPdfCleanup } from "./pdf/pdf.storage";
+import { startPptCleanup } from "./ppt/ppt.storage";
 const app = express();
 const PORT = process.env.PORT || 8003;
 
@@ -13,5 +14,7 @@ app.get("/", (req, res) => {
 });
 app.listen(PORT, () => {
   console.log(`Server is running on port ${PORT}`);
-  connectDB()
+  connectDB();
+  startPdfCleanup();
+  startPptCleanup();
 });

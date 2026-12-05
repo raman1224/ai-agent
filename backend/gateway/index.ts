@@ -51,6 +51,16 @@ app.use(
   })
 );
 
+app.use(
+  "/api/agent/pdf/ask",
+  protect,
+  proxyWithHeader(ENV.AGENT_SERVICE, {
+    parseReqBody: false,
+    proxyReqPathResolver: () => "/pdf/ask",
+    timeout: 120000,
+  })
+);
+
 // Agent routes: guests and logged-in users.
 app.use(
   "/api/agent",
