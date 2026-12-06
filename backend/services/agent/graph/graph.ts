@@ -7,8 +7,8 @@ import { searchAgent } from "../agents/search.agent";
 import { codingAgent } from "../agents/coding.agent";
 import { pdfAgent } from "../agents/pdf.agent";
 import { pptAgent } from "../agents/ppt.agent";
-// import { visionAgent } from "../agents/vision.agent";
 import { router } from "./router.js";
+import { imageAgent } from "../agents/image.agent";
 
 
 const workflow = new StateGraph(agentState)
@@ -18,7 +18,7 @@ const workflow = new StateGraph(agentState)
     .addNode("coding", codingAgent)
     .addNode("pdf", pdfAgent)
     .addNode("ppt", pptAgent)
-    // .addNode("vision", visionAgent)
+    .addNode("image", imageAgent)
 
 workflow.addEdge( "__start__", "router")
 workflow.addConditionalEdges("router", (state) => {
@@ -33,8 +33,8 @@ workflow.addConditionalEdges("router", (state) => {
             return "pdf";
         case "ppt":
             return "ppt";
-        // case "vision":
-        //     return "vision";
+        case "image":
+            return "image";
         default:
             return "__end__";
     }
@@ -44,7 +44,7 @@ workflow.addConditionalEdges("router", (state) => {
     coding: "coding",
     pdf: "pdf",
     ppt: "ppt",
-    // vision: "vision",
+    image: "image",
     "__end__": "__end__"
 })
 
@@ -54,6 +54,6 @@ workflow.addEdge("chat", "__end__")
 workflow.addEdge("coding", "__end__")
 workflow.addEdge("pdf", "__end__")
 workflow.addEdge("ppt", "__end__")
-// workflow.addEdge("vision", "__end__")
+workflow.addEdge("image", "__end__")
 
 export const graph = workflow.compile()

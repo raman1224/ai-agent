@@ -1,9 +1,7 @@
-
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { signInWithPopup } from "firebase/auth";
-import { Loader2 } from "lucide-react";
 
 import { auth, googleProvider } from "@/utils/firebase";
 import api from "@/utils/axios";
@@ -22,22 +20,17 @@ export default function Home() {
 
   const [isSigningIn, setIsSigningIn] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
+  const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
 
-  // Check for an existing login without blocking the chatbot.
   useEffect(() => {
     let cancelled = false;
 
     const checkUser = async () => {
       try {
         const data = await getCurrentUser();
-
-        if (!cancelled) {
-          dispatch(setUserdata(data));
-        }
+        if (!cancelled) dispatch(setUserdata(data));
       } catch {
-        if (!cancelled) {
-          dispatch(setUserdata(null));
-        }
+        if (!cancelled) dispatch(setUserdata(null));
       }
     };
 
@@ -48,7 +41,7 @@ export default function Home() {
     };
   }, [dispatch]);
 
-  const googleLogin = async () => {
+  const googleLogin = useCallback(async () => {
     setIsSigningIn(true);
     setErrorMessage("");
 
@@ -64,7 +57,6 @@ export default function Home() {
       dispatch(setUserdata(data.user));
     } catch (error) {
       console.error("Google login failed:", error);
-
       setErrorMessage(
         error instanceof Error
           ? error.message
@@ -73,18 +65,28 @@ export default function Home() {
     } finally {
       setIsSigningIn(false);
     }
-  };
+  }, [dispatch]);
+
+  const toggleMobileSidebar = useCallback(() => {
+    setMobileSidebarOpen((v) => !v);
+  }, []);
+
+  const closeMobileSidebar = useCallback(() => {
+    setMobileSidebarOpen(false);
+  }, []);
 
   return (
-    <main className="flex h-[100dvh] overflow-hidden bg-[#101114] text-white">
+    <main className="flex h-[100dvh] w-full overflow-hidden bg-[#101114] text-white">
       <Sidebar
         onGoogleLogin={googleLogin}
         isSigningIn={isSigningIn}
         errorMessage={errorMessage}
+        mobileOpen={mobileSidebarOpen}
+        onMobileClose={closeMobileSidebar}
       />
 
       <div className="flex min-w-0 flex-1 overflow-hidden">
-        <ChatArea />
+        <ChatArea onMobileMenuClick={toggleMobileSidebar} />
         <Artifact />
       </div>
     </main>

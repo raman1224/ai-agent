@@ -1,7 +1,6 @@
 "use client";
 
 import { X } from "lucide-react";
-
 import type { Attachment } from "@/hooks/useImageAttachments";
 
 type Props = {
@@ -10,22 +9,25 @@ type Props = {
   disabled?: boolean;
 };
 
-export default function AttachmentPreviews({ attachments, onRemove, disabled }: Props) {
+export default function AttachmentPreviews({
+  attachments,
+  onRemove,
+  disabled,
+}: Props) {
   if (attachments.length === 0) return null;
 
   return (
-    <div className="flex flex-wrap gap-2 px-4 pt-3 sm:px-5">
+    <div className="flex flex-wrap gap-1.5 px-3 pt-2.5 sm:gap-2 sm:px-5 sm:pt-3">
       {attachments.map((item, index) => (
         <div
           key={item.id}
-          className="relative h-16 w-16 overflow-hidden rounded-lg border border-white/10 bg-black/30"
+          className="relative h-14 w-14 overflow-hidden rounded-lg border border-white/10 bg-black/30 sm:h-16 sm:w-16"
         >
           <img
             src={item.previewUrl}
             alt={`Attachment ${index + 1}`}
             className="h-full w-full object-cover"
           />
-
           <button
             type="button"
             onClick={() => onRemove(item.id)}

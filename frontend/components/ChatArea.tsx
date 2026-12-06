@@ -1,7 +1,6 @@
-
 "use client";
 
-import { useEffect } from "react";
+import { useCallback, useEffect } from "react";
 
 import Nav from "./Nav";
 import MessageList from "./MessageList";
@@ -11,7 +10,11 @@ import getMessages from "@/features/getMessages";
 import { setArtifacts, setMessages } from "@/redux/messageSlice";
 import { useAppDispatch, useAppSelector } from "@/redux/hooks";
 
-function ChatArea() {
+interface ChatAreaProps {
+  onMobileMenuClick: () => void;
+}
+
+function ChatArea({ onMobileMenuClick }: ChatAreaProps) {
   const dispatch = useAppDispatch();
 
   const selectedConversation = useAppSelector(
@@ -24,16 +27,8 @@ function ChatArea() {
     if (!conversationId) {
       dispatch(setMessages([]));
       dispatch(setArtifacts([]));
-
       return;
     }
-
-    // if (selectedConversation.title === "New Chat") {
-    //   dispatch(setMessages([]));
-    //   dispatch(setArtifacts([]));
-
-    //   return;
-    // }
 
     let cancelled = false;
 
@@ -64,9 +59,13 @@ function ChatArea() {
     };
   }, [selectedConversation?._id, selectedConversation?.title, dispatch]);
 
+  const handleMenuClick = useCallback(() => {
+    onMobileMenuClick();
+  }, [onMobileMenuClick]);
+
   return (
-    <section className="flex min-w-0 flex-1 flex-col overflow-hidden bg-[#101114]">
-      <Nav />
+    <section className="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden bg-[#101114]">
+      <Nav onMobileMenuClick={handleMenuClick} />
       <MessageList />
       <ChatInput />
     </section>

@@ -58,6 +58,9 @@ export const getModel = async (agent: string) => {
       return new ChatGroq({ ...base, temperature: 0.3, maxTokens: 6000 });
     case "ppt":
       return new ChatGroq({ ...base, temperature: 0.5, maxTokens: 6000 });
+    case "image":
+      return new ChatGroq({ ...base, temperature: 0.7, maxTokens: 2000 });
+
     default:
       return new ChatGroq(base);
   }

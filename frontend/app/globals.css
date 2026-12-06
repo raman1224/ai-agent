@@ -227,3 +227,36 @@ a:focus-visible {
     transition-duration: 0.01ms !important;
   }
 }
+
+
+/* Mobile fixes */
+@supports (padding: env(safe-area-inset-bottom)) {
+  .pb-safe {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+}
+
+html,
+body {
+  overscroll-behavior: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Prevent iOS input zoom: 16px min font on mobile inputs */
+@media (max-width: 640px) {
+  textarea,
+  input[type="text"],
+  input[type="email"],
+  input[type="search"] {
+    font-size: 16px !important;
+  }
+}
+
+/* Hide scrollbar utility */
+.scrollbar-none {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}

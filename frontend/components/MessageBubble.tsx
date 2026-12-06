@@ -1,22 +1,14 @@
-
 "use client";
 
 import { useState } from "react";
 import type { ReactNode } from "react";
 
-import {
-  Check,
-  Copy,
-  ExternalLink,
-  X,
-} from "lucide-react";
+import { Check, Copy, ExternalLink, X } from "lucide-react";
 
 import Markdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 
-import {
-  Prism as SyntaxHighlighter,
-} from "react-syntax-highlighter";
+import { Prism as SyntaxHighlighter } from "react-syntax-highlighter";
 
 import { oneDark } from "react-syntax-highlighter/dist/esm/styles/prism";
 
@@ -26,11 +18,7 @@ type MessageProps = {
   images: string[];
 };
 
-function MessageBubble({
-  role,
-  content,
-  images,
-}: MessageProps) {
+function MessageBubble({ role, content, images }: MessageProps) {
   const isUser = role === "user";
 
   const [lightBox, setLightBox] = useState<string | null>(null);
@@ -42,9 +30,7 @@ function MessageBubble({
       setCopiedCode(code);
 
       window.setTimeout(() => {
-        setCopiedCode((current) =>
-          current === code ? "" : current
-        );
+        setCopiedCode((current) => (current === code ? "" : current));
       }, 2000);
     } catch (error) {
       console.error("Failed to copy code:", error);
@@ -54,9 +40,7 @@ function MessageBubble({
   return (
     <>
       <div
-        className={`flex w-full ${
-          isUser ? "justify-end" : "justify-start"
-        }`}
+        className={`flex w-full ${isUser ? "justify-end" : "justify-start"}`}
       >
         <div
           className={`min-w-0 max-w-[95%] overflow-hidden sm:max-w-[90%] ${
@@ -82,7 +66,11 @@ function MessageBubble({
                     onError={(e) => {
                       e.currentTarget.style.display = "none";
                     }}
-                    className="h-32 w-36 object-cover sm:h-40 sm:w-48"
+                    className={
+                      isUser
+                        ? "h-32 w-36 object-cover sm:h-40 sm:w-48"
+                        : "max-h-80 w-auto max-w-full object-contain"
+                    }
                   />
                 </button>
               ))}
@@ -94,31 +82,19 @@ function MessageBubble({
             <Markdown
               remarkPlugins={[remarkGfm]}
               components={{
-                h1: ({ children }) => (
-                  <h1>{children}</h1>
-                ),
+                h1: ({ children }) => <h1>{children}</h1>,
 
-                h2: ({ children }) => (
-                  <h2>{children}</h2>
-                ),
+                h2: ({ children }) => <h2>{children}</h2>,
 
-                h3: ({ children }) => (
-                  <h3>{children}</h3>
-                ),
+                h3: ({ children }) => <h3>{children}</h3>,
 
                 p: ({ children }) => (
-                  <p className="whitespace-pre-wrap">
-                    {children}
-                  </p>
+                  <p className="whitespace-pre-wrap">{children}</p>
                 ),
 
-                ul: ({ children }) => (
-                  <ul>{children}</ul>
-                ),
+                ul: ({ children }) => <ul>{children}</ul>,
 
-                ol: ({ children }) => (
-                  <ol>{children}</ol>
-                ),
+                ol: ({ children }) => <ol>{children}</ol>,
 
                 a: ({ href, children }) => (
                   <a
@@ -138,13 +114,9 @@ function MessageBubble({
                   </div>
                 ),
 
-                th: ({ children }) => (
-                  <th>{children}</th>
-                ),
+                th: ({ children }) => <th>{children}</th>,
 
-                td: ({ children }) => (
-                  <td>{children}</td>
-                ),
+                td: ({ children }) => <td>{children}</td>,
 
                 blockquote: ({ children }) => (
                   <blockquote>{children}</blockquote>
@@ -153,10 +125,7 @@ function MessageBubble({
                 code: ({ className, children }) => {
                   const code = String(children).replace(/\n$/, "");
 
-                  const language = className?.replace(
-                    "language-",
-                    ""
-                  );
+                  const language = className?.replace("language-", "");
 
                   const isBlock = Boolean(language) || code.includes("\n");
 
@@ -210,9 +179,7 @@ function MessageBubble({
                   );
                 },
 
-                pre: ({ children }) => (
-                  <>{children as ReactNode}</>
-                ),
+                pre: ({ children }) => <>{children as ReactNode}</>,
               }}
             >
               {content}
