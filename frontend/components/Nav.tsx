@@ -39,7 +39,7 @@ function Nav({ onMobileMenuClick }: NavProps) {
           <h2 className="truncate text-xs font-medium text-zinc-200 sm:text-sm">
             {selectedConversation?.title || "New conversation"}
           </h2>
-          <p className="hidden text-[10px] text-zinc-500 sm:block">DANGOL AI</p>
+          <p className="hidden text-[10px] text-zinc-500 sm:block">Nirnaaya AI</p>
         </div>
       </div>
 

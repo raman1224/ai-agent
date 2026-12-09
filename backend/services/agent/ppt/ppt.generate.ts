@@ -29,7 +29,7 @@ const rect = (pptx: PptxGenJS, slide: Slide, x: number, y: number, w: number, h:
 };
 
 const addFooter = (slide: Slide): void => {
-  slide.addText("DANGOL AI", {
+  slide.addText("Nirnaaya AI", {
     x: MARGIN_X,
     y: 6.95,
     w: 4,
@@ -89,7 +89,7 @@ const addTitleSlide = (pptx: PptxGenJS, content: PptContent, palette: Palette): 
     });
   }
 
-  slide.addText("Created with DANGOL AI", {
+  slide.addText("Created with Nirnaaya AI", {
     x: 1.0,
     y: 6.8,
     w: 6,
@@ -221,8 +221,8 @@ export const generatePptx = async (content: PptContent): Promise<Buffer> => {
 
   const pptx = new PptxGenJS();
   pptx.layout = "LAYOUT_WIDE";
-  pptx.author = "DANGOL AI";
-  pptx.company = "DANGOL AI";
+  pptx.author = "Nirnaaya AI";
+  pptx.company = "Nirnaaya AI";
   pptx.title = content.title;
 
   addTitleSlide(pptx, content, palette);

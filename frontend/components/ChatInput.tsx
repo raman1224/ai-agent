@@ -202,13 +202,6 @@ function ChatInput() {
 
     setSendError(null);
 
-    if (selectedAgent === "Image" && !hasImages) {
-      setSendError(
-        "Attach an image (or paste one with Ctrl + V) to use Image mode."
-      );
-      return;
-    }
-
     if (hasImages && hasPdf) {
       setSendError("Please send images and a PDF separately.");
       return;
@@ -419,11 +412,11 @@ function ChatInput() {
                 ? "Describe an image to create, or attach one to analyze..."
                 : selectedAgent === "PDF"
                   ? "Describe a PDF to create, or attach one to ask about..."
-                  : "Message DANGOL AI..."
+                  : "Message Nirnaaya AI..."
             }
             rows={1}
             disabled={isSending}
-            aria-label="Message DANGOL AI"
+            aria-label="Message Nirnaaya AI"
             className="max-h-40 min-h-[44px] w-full resize-none bg-transparent px-3 py-3 text-sm leading-6 text-zinc-100 outline-none placeholder:text-zinc-500 disabled:opacity-60 sm:min-h-[80px] sm:resize-y sm:px-5 sm:py-4"
           />
 
@@ -507,7 +500,7 @@ function ChatInput() {
         )}
 
         <p className="mt-2 text-center text-[10px] text-zinc-600 sm:mt-3 sm:text-[11px]">
-          DANGOL AI can make mistakes. Check important information.
+          Nirnaaya AI can make mistakes. Check important information.
         </p>
       </div>
     </div>

@@ -9,7 +9,6 @@ import { acquireSlot, allowRequest } from "../vision/vision.limiter.js";
 
 const MAX_PROMPT_CHARS = 1000;
 
-// FLUX अंग्रेजीमा राम्रो चल्छ: प्रयोगकर्ताको अनुरोधलाई विस्तृत अंग्रेजी prompt बनाउने
 const enhancePrompt = async (userPrompt: string): Promise<string> => {
   const original = userPrompt.slice(0, MAX_PROMPT_CHARS);
 
@@ -45,7 +44,6 @@ export const imageAgent = async (state: any) => {
   let counted = false;
 
   try {
-    // login जाँच (guest ले GridFS/free quota नखाओस् भनेर)
     if (!userId || userId.startsWith("guest:")) {
       return {
         ...state,
@@ -93,7 +91,7 @@ export const imageAgent = async (state: any) => {
       artifacts: [],
     };
   } catch (error) {
-    if (counted) refundDailyAllowance(userId); // असफल भए गनिएको फिर्ता
+    if (counted) refundDailyAllowance(userId);
 
     console.error("Image agent failed:", error instanceof Error ? error.message.slice(0, 300) : "unknown");
 

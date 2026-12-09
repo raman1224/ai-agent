@@ -1,11 +1,11 @@
 import { getModel } from "../config/llmModels.js";
+import { agent } from "../controllers/agent.controller.js";
 import { toText } from "../utils/text.js";
 
 const ALLOWED_AGENTS = ["chat", "search", "coding", "pdf", "ppt", "image"];
 
 export const router = async (state: any): Promise<Record<string, unknown>> => {
-  const requested =
-    typeof state.agent === "string" ? state.agent.trim().toLowerCase() : "auto";
+  const requested = typeof state.agent === "string" ? state.agent.trim().toLowerCase() : "auto";
 
   if (requested !== "auto") {
     return {
@@ -13,6 +13,21 @@ export const router = async (state: any): Promise<Record<string, unknown>> => {
       agent: ALLOWED_AGENTS.includes(requested) ? requested : "chat",
     };
   }
+
+  if (state.file?.mimetype === "application/pdf") {
+    return {
+      ...state,
+      agent: "pdfRag"
+    }
+  }
+
+  if (state.file?.mimetype?.startsWith("image/")) {
+    return {
+      ...state,
+      agent: "imageAnalyzer"
+    }
+  }
+
 
   const llm = await getModel("router");
   const response = await llm.invoke(`You are an agent router.

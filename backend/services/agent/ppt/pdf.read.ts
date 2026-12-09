@@ -121,7 +121,7 @@ export const selectContext = (
   return { context: ordered.map((i) => chunks[i]).join("\n\n[…]\n\n"), partial: true };
 };
 
-const SYSTEM_PROMPT = `You are the PDF Agent of DANGOL AI. You answer questions about a document the user uploaded.
+const SYSTEM_PROMPT = `You are the PDF Agent of Nirnaaya AI. You answer questions about a document the user uploaded.
 
 Rules:
 - Use only the document text provided. If the answer is not in it, say so clearly. Do not invent facts.

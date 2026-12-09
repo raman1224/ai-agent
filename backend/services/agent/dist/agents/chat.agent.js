@@ -13,7 +13,7 @@ ${JSON.stringify(state.searchResults)}
 Answer the user using only the above search results.
 ` : "";
     const systemPrompt = `
-    You are DANGOL AI, an intelligent AI assistant.
+    You are Nirnaaya AI, an intelligent AI assistant.
   ${searchContext}
 
   if searchContext exists:

@@ -1,12 +1,13 @@
+
+
 import type { Request, Response } from "express";
 import axios from "axios";
 import { z } from "zod";
 
 import { addMessage } from "../config/memory.js";
 import { pdfConfig } from "../pdf/pdf.config.js";
-import { saveDoc } from "../pdf/pdf.docstore.js";
 import { PdfError, sendPdfError } from "../pdf/pdf.errors.js";
-import { answerFromDocument, extractPdf } from "../pdf/pdf.read.js";
+import { answerFromRag, extractPdf, ingestDocument } from "../pdf/pdf.read.js";
 import { streamPdf } from "../pdf/pdf.storage.js";
 import { acquireSlot, allowRequest } from "../vision/vision.limiter.js";
 
@@ -55,10 +56,10 @@ export const askPdfController = async (req: Request, res: Response): Promise<voi
     const { prompt, conversationId } = parsed.data;
 
     const doc = await extractPdf(file.buffer, file.originalname);
-    await saveDoc(userId, conversationId, doc);
+    await ingestDocument(userId, conversationId, doc);
 
     const question = prompt || "Give a clear summary of this document.";
-    const answer = await answerFromDocument(doc, question);
+    const answer = await answerFromRag(userId, conversationId, question);
 
     const savedUserText = `📎 ${doc.name}${prompt ? `\n${prompt}` : ""}`;
 

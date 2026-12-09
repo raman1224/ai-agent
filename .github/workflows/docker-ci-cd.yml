@@ -1,5 +1,5 @@
 
-# name: DANGOL AI - Docker CI/CD
+# name: Nirnaaya AI - Docker CI/CD
 
 # on:
 #   push:
@@ -155,7 +155,7 @@
 #           curl --fail --silent --show-error -X POST "$CHAT_HOOK"
       
 
-name: DANGOL AI - Docker CI/CD
+name: Nirnaaya AI - Docker CI/CD
 
 on:
   push:

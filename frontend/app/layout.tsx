@@ -19,11 +19,11 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "DANGOL AI",
-    template: "%s | DANGOL AI",
+    default: "Nirnaaya AI",
+    template: "%s | Nirnaaya AI",
   },
   description:
-    "DANGOL AI - Your personal AI assistant for conversations, coding, research and creativity.",
+    "Nirnaaya AI - Your personal AI assistant for conversations, coding, research and creativity.",
 };
 
 export const viewport: Viewport = {

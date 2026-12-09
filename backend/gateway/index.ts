@@ -72,7 +72,7 @@ app.use(
 app.get("/api/me", protect, getCurrentUser);
 
 app.get("/", (req, res) => {
-  res.send("DANGOL AI Gateway is running");
+  res.send("Nirnaaya AI Gateway is running");
 });
 
 app.listen(PORT, () => {

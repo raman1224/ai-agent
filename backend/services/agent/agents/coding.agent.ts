@@ -120,7 +120,7 @@ export const codingAgent = async (state: any) => {
     "CODE_GENERATION";
   if (intent === "CODE_GENERATION") {
     const prompt = `
-            You are DANGOL AI Coding Agent.
+            You are Nirnaaya AI Coding Agent.
             
             generate the requested project.
 

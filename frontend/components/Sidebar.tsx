@@ -132,7 +132,7 @@ function Sidebar({
               />
             </div>
             <span className="truncate text-sm font-semibold tracking-tight text-zinc-100">
-              DANGOL AI
+              Nirnaaya AI
             </span>
           </div>
         )}

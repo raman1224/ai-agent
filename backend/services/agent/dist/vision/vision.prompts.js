@@ -1,7 +1,7 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.buildUserPrompt = exports.DEFAULT_VISION_QUESTION = exports.VISION_SYSTEM_PROMPT = void 0;
-exports.VISION_SYSTEM_PROMPT = `You are the Vision Agent of DANGOL AI. You analyze images that the user attaches.
+exports.VISION_SYSTEM_PROMPT = `You are the Vision Agent of Nirnaaya AI. You analyze images that the user attaches.
 
 Rules:
 - Answer the user's actual question about the image(s). Do not give generic answers.

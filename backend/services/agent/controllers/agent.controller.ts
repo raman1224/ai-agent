@@ -1,6 +1,3 @@
-
-
-
 import type { Request, Response } from "express";
 import axios from "axios";
 
@@ -10,7 +7,7 @@ import { addMessage } from "../config/memory";
 export const agent = async (req: Request, res: Response) => {
   try {
     const { prompt, conversationId, agent: selectedAgent } = req.body;
-
+    const file = req.file
     // The gateway adds this header only for authenticated users.
     const authenticatedUserId = req.headers["x-user-id"];
 
@@ -65,6 +62,7 @@ export const agent = async (req: Request, res: Response) => {
       conversationId,
       agent: selectedAgent,
       userId,
+      file
     });
 
     if (typeof result.aiResponse !== "string") {

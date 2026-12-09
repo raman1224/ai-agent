@@ -1,41 +1,3 @@
-// import { getModel } from "../config/llmModels"
-// import { generatePdf } from "../utils/generatePdf"
-
-// export const pdfAgent = async (state:any, res: Response)=> {
-//     try {
-//         const llm = await getModel("pdf")
-//         const prompt = `
-//         you are an expert document writer.
-//         Return ONLY valid JSON.
-//         Do NOT return markdown.
-//         Do NOT return explanations.
-//         Structure:
-//         {
-//         "title":"",
-//         "subtitle":"",
-//         "sections":[
-//         {
-//         "heading":"",
-//         "points":[]
-//         }
-//         ]
-//         }
-//         Generate 4-8 sections.
-//         each section should have 3-6 concise bullet points.
-
-//         Topic:
-//         ${state.prompt}
-//         `
-//         const res = await llm.invoke(prompt)
-//         const data = JSON.parse(res.content)
-//         const pdfBuffer = await generatePdf(data)
-//         const filename = `pdf-${DataTransfer.now()}.pdf`
-        
-//     } catch (error){
-//     console.log(error);
-    
-//     }
-// }
 
 
 import { getModel } from "../config/llmModels";
@@ -44,10 +6,11 @@ import { loadDoc } from "../pdf/pdf.docstore";
 import { PdfError } from "../pdf/pdf.errors.js";
 import { pdfConfig } from "../pdf/pdf.config.js";
 import { generatePdf } from "../pdf/pdf.generate.js";
-import { answerFromDocument } from "../pdf/pdf.read.js";
+// import { answerFromDocument } from "../pdf/pdf.read.js";
 import { pdfContentSchema, type PdfContent } from "../pdf/pdf.schema.js";
 import { savePdf } from "../pdf/pdf.storage.js";
-
+import { answerFromRag } from "../pdf/pdf.read.js";
+import { getRagMeta } from "../rag/rag.store.js";
 const buildPrompt = (topic: string): string => `
 You are an expert document writer. Write a well-structured document for the request below.
 Write in the same language as the request.
@@ -110,11 +73,20 @@ export const pdfAgent = async (state: any) => {
   const conversationId = typeof state.conversationId === "string" ? state.conversationId : "";
 
   try {
-    if (userId && !userId.startsWith("guest:") && conversationId) {
-      const doc = await loadDoc(userId, conversationId);
+    // if (userId && !userId.startsWith("guest:") && conversationId) {
+    //   const doc = await loadDoc(userId, conversationId);
 
-      if (doc && !(await wantsNewPdf(prompt))) {
-        const answer = await answerFromDocument(doc, prompt);
+    //   if (doc && !(await wantsNewPdf(prompt))) {
+    //     const answer = await answerFromDocument(doc, prompt);
+    //     return { ...state, aiResponse: answer, images: [], artifacts: [] };
+    //   }
+    // }
+
+        if (userId && !userId.startsWith("guest:") && conversationId) {
+      const meta = await getRagMeta(userId, conversationId);
+
+      if (meta && !(await wantsNewPdf(prompt))) {
+        const answer = await answerFromRag(userId, conversationId, prompt);
         return { ...state, aiResponse: answer, images: [], artifacts: [] };
       }
     }

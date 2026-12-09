@@ -10,5 +10,6 @@ exports.agentState = langgraph_1.Annotation.Root({
     userId: (0, langgraph_1.Annotation)(),
     searchResults: (0, langgraph_1.Annotation)(),
     images: (0, langgraph_1.Annotation)(),
-    artifacts: (0, langgraph_1.Annotation)()
+    artifacts: (0, langgraph_1.Annotation)(),
+    file: (0, langgraph_1.Annotation)()
 });

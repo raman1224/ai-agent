@@ -17,10 +17,16 @@ import {
 } from "lucide-react";
 
 import { motion } from "motion/react";
-import { Editor } from "@monaco-editor/react";
+import { Editor, loader } from "@monaco-editor/react";
 
 import { useAppSelector } from "@/redux/hooks";
 import type { ArtifactFile, GeneratedArtifact } from "@/types/chat";
+
+loader.config({
+  paths: {
+    vs: "https://cdn.jsdelivr.net/npm/monaco-editor@0.57.0/min/vs",
+  },
+});
 
 function Artifact() {
   const [collapsed, setCollapsed] = useState(false);

@@ -10,6 +10,7 @@ const memory_1 = require("../config/memory");
 const agent = async (req, res) => {
     try {
         const { prompt, conversationId, agent: selectedAgent } = req.body;
+        const file = req.file;
         // The gateway adds this header only for authenticated users.
         const authenticatedUserId = req.headers["x-user-id"];
         const isLoggedIn = typeof authenticatedUserId === "string" &&
@@ -51,6 +52,7 @@ const agent = async (req, res) => {
             conversationId,
             agent: selectedAgent,
             userId,
+            file
         });
         if (typeof result.aiResponse !== "string") {
             throw new Error("Agent did not return a text response");
