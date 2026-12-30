@@ -8,7 +8,7 @@ RUN npm ci
 
 COPY gateway/ ./
 
-COPY shared/ /app/shared/
+# COPY shared/ /app/shared/
 
 RUN chmod -R +x node_modules/.bin
 

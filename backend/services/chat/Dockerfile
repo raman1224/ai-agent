@@ -14,7 +14,7 @@ WORKDIR /app
 COPY services/chat/ ./services/chat/
 
 # Copy shared modules
-COPY shared/ ./shared/
+# COPY shared/ ./shared/
 
 # Build TypeScript
 WORKDIR /app/services/chat

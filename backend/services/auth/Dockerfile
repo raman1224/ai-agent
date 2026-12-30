@@ -15,7 +15,7 @@ WORKDIR /app
 COPY services/auth/ ./services/auth/
 
 # Copy shared modules
-COPY shared/ ./shared/
+# COPY shared/ ./shared/
 
 # Build TypeScript
 WORKDIR /app/services/auth

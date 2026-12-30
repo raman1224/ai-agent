@@ -15,7 +15,7 @@ WORKDIR /app
 COPY services/agent/ ./services/agent/
 
 # Copy shared modules
-COPY shared/ ./shared/
+# COPY shared/ ./shared/
 
 # Build Agent
 WORKDIR /app/services/agent
