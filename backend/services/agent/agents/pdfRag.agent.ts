@@ -1,4 +1,5 @@
-import { VectorStore } from "@langchain/core/vectorstores"
+import { RecursiveCharacterTextSplitter } from "@langchain/textsplitters";
+import { vectorStore } from "../config/vectorDb";
 import fs from "fs"
 import {PDFParse} from "pdf-parse"
 import { getModel } from "../config/llmModels"

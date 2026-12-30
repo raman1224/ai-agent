@@ -1,5 +1,5 @@
 import redis from "../redis/redis.js";
-import { pdfConfig } from "./pdf.config.js";
+import { pdfConfig } from "./pdf.config";
 
 export type PdfDoc = { name: string; pages: number; text: string };
 

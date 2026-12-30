@@ -1,6 +1,7 @@
 import fs from "fs"
 import multer from "multer"
 import path from "path"
+import type { Request } from "express";
 
 const uploadDir = path.resolve("./temp")
 if(!fs.existsSync(uploadDir)){
@@ -9,15 +10,15 @@ if(!fs.existsSync(uploadDir)){
 
 
 const storage = multer.diskStorage({
-    destination(req, file, cb ){
+    destination(req: Request, file: Express.Multer.File, cb: (error: Error | null, destination: string) => void){
        cb(null, uploadDir)
     },
-    filename(req, file, cb){
-        cb(null, `${Date.now}-${file.originalname},`)
+    filename(req: Request, file: Express.Multer.File, cb: (error: Error | null, filename: string) => void){
+        cb(null, `${Date.now()}-${file.originalname}`)
     }
 })
 
-const fileFilter = (req, file, cb) => {
+const fileFilter:multer.Options["fileFilter"] = (req, file, cb) => {
     if(file.mimetype == "application/pdf" || file.mimetype.startsWith("image/")){
         cb(null, true)
     }else{
